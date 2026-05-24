@@ -1,0 +1,27 @@
+{
+  "name": "mcp-deep-dive",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Protocol-first MCP reference: TS server + client, all 3 capabilities, both transports, wire-level logging.",
+  "author": "Ale Zanello <me@azanello.com>",
+  "license": "MIT",
+  "repository": "github:AleSZanello/mcp-deep-dive",
+  "homepage": "https://azanello.com",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "build": "pnpm -r --parallel build",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "test": "pnpm -r --parallel test",
+    "lint": "pnpm -r --parallel lint",
+    "inspect": "tsx scripts/inspect.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "notes": {
+      "command": "node",
+      "args": [
+        "/ABSOLUTE/PATH/TO/mcp-deep-dive/packages/server/dist/index.js",
+        "stdio"
+      ],
+      "env": {
+        "NOTES_DIR": "/ABSOLUTE/PATH/TO/your/notes/folder",
+        "MCP_FRAMES": "0"
+      }
+    }
+  }
+}
