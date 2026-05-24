@@ -16,6 +16,7 @@
  */
 import { Command } from "commander";
 
+import type { ConnectOptions } from "./client.js";
 import { cmdLs } from "./commands/ls.js";
 import { cmdCall } from "./commands/call.js";
 import { cmdRead } from "./commands/read.js";
@@ -37,12 +38,20 @@ program
   )
   .option("-u, --url <url>", "http: server URL", "http://localhost:3333/mcp");
 
+function connectOpts(): ConnectOptions {
+  const raw = program.opts<{ transport?: string; command?: string; url?: string }>();
+  return {
+    transport: raw.transport ?? "stdio",
+    command: raw.command ?? "tsx packages/server/src/index.ts stdio",
+    url: raw.url ?? "http://localhost:3333/mcp",
+  };
+}
+
 program
   .command("ls")
   .description("List tools, resources, and prompts.")
   .action(async () => {
-    const opts = program.opts();
-    await cmdLs(opts);
+    await cmdLs(connectOpts());
   });
 
 program
@@ -50,16 +59,14 @@ program
   .description("Invoke a tool. Use --arg key=value (repeatable).")
   .option("-a, --arg <kv...>", "tool args (key=value)", [])
   .action(async (tool: string, cmdOpts: { arg?: string[] }) => {
-    const opts = program.opts();
-    await cmdCall(opts, tool, cmdOpts.arg ?? []);
+    await cmdCall(connectOpts(), tool, cmdOpts.arg ?? []);
   });
 
 program
   .command("read <uri>")
   .description("Read a resource by URI (e.g. note://recent).")
   .action(async (uri: string) => {
-    const opts = program.opts();
-    await cmdRead(opts, uri);
+    await cmdRead(connectOpts(), uri);
   });
 
 program
@@ -67,16 +74,14 @@ program
   .description("Render a prompt by name. Use --arg key=value.")
   .option("-a, --arg <kv...>", "prompt args (key=value)", [])
   .action(async (name: string, cmdOpts: { arg?: string[] }) => {
-    const opts = program.opts();
-    await cmdPrompt(opts, name, cmdOpts.arg ?? []);
+    await cmdPrompt(connectOpts(), name, cmdOpts.arg ?? []);
   });
 
 program
   .command("trace")
   .description("Connect, dump every JSON-RPC frame, exercise all 3 capabilities.")
   .action(async () => {
-    const opts = program.opts();
-    await cmdTrace(opts);
+    await cmdTrace(connectOpts());
   });
 
 program.parseAsync().catch((err) => {

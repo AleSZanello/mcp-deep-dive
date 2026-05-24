@@ -6,7 +6,12 @@ export async function cmdPrompt(
   name: string,
   rawArgs: string[],
 ): Promise<void> {
-  const args = parseArgs(rawArgs);
+  // MCP prompt arguments are spec'd as Record<string, string> — coerce.
+  const parsed = parseArgs(rawArgs);
+  const args: Record<string, string> = {};
+  for (const [k, v] of Object.entries(parsed)) {
+    args[k] = String(v);
+  }
   const client = await connect(opts);
   try {
     const result = await client.getPrompt({ name, arguments: args });
