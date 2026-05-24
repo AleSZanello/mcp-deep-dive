@@ -28,18 +28,23 @@ export function parseArgs(raw: string[]): Record<string, unknown> {
   return out;
 }
 
-interface CatalogEntry {
-  name: string;
-  description?: string;
+// Permissive shape that accepts the MCP SDK's catalog entries verbatim.
+interface NamedEntry {
+  name?: string;
+  description?: string | undefined;
+}
+
+interface ResourceEntry extends NamedEntry {
+  uri?: string;
 }
 
 export function renderCatalog(c: {
-  tools: CatalogEntry[];
-  resources: Array<{ name?: string; uri?: string; description?: string }>;
-  prompts: CatalogEntry[];
+  tools: NamedEntry[];
+  resources: ResourceEntry[];
+  prompts: NamedEntry[];
 }): void {
   console.log(`${C.bold}${C.cyan}Tools (${c.tools.length})${C.reset}`);
-  for (const t of c.tools) console.log(`  • ${t.name}  ${C.dim}${t.description ?? ""}${C.reset}`);
+  for (const t of c.tools) console.log(`  • ${t.name ?? "(unnamed)"}  ${C.dim}${t.description ?? ""}${C.reset}`);
 
   console.log(`\n${C.bold}${C.yellow}Resources (${c.resources.length})${C.reset}`);
   for (const r of c.resources) {
@@ -48,7 +53,7 @@ export function renderCatalog(c: {
   }
 
   console.log(`\n${C.bold}${C.magenta}Prompts (${c.prompts.length})${C.reset}`);
-  for (const p of c.prompts) console.log(`  • ${p.name}  ${C.dim}${p.description ?? ""}${C.reset}`);
+  for (const p of c.prompts) console.log(`  • ${p.name ?? "(unnamed)"}  ${C.dim}${p.description ?? ""}${C.reset}`);
 }
 
 export function renderToolResult(tool: string, result: unknown): void {
